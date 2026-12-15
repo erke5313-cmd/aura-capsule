@@ -19,9 +19,7 @@ class StorageService {
   }) : _prefs = prefs,
        _secureStorage =
            secureStorage ??
-           const FlutterSecureStorage(
-             aOptions: AndroidOptions(encryptedSharedPreferences: true),
-           );
+           const FlutterSecureStorage(aOptions: AndroidOptions());
 
   bool loadDarkMode() {
     return _prefs.getBool(_themeKey) ?? false;

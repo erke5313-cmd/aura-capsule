@@ -1,10 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/catalog_provider.dart';
 import '../widgets/capsule_badge_button.dart';
 import '../widgets/product_card.dart';
 import '../widgets/state_views.dart';
+
+class _CategoryOption {
+  final String id;
+  final String label;
+  const _CategoryOption(this.id, this.label);
+}
+
+const _capsuleCategories = [
+  _CategoryOption('all', 'All Pieces'),
+  _CategoryOption('womens-bags', 'Bags'),
+  _CategoryOption('womens-jewellery', 'Jewellery'),
+  _CategoryOption('sunglasses', 'Sunglasses'),
+  _CategoryOption('womens-dresses', 'Dresses'),
+  _CategoryOption('womens-shoes', 'Shoes'),
+];
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -15,15 +31,6 @@ class CatalogScreen extends StatefulWidget {
 
 class _CatalogScreenState extends State<CatalogScreen> {
   final TextEditingController _searchController = TextEditingController();
-
-  static const List> _categories = [
-    {'id': 'all', 'label': 'All Pieces'},
-    {'id': 'womens-bags', 'label': 'Bags'},
-    {'id': 'womens-jewellery', 'label': 'Jewellery'},
-    {'id': 'sunglasses', 'label': 'Sunglasses'},
-    {'id': 'womens-dresses', 'label': 'Dresses'},
-    {'id': 'womens-shoes', 'label': 'Shoes'},
-  ];
 
   @override
   void dispose() {
@@ -98,27 +105,24 @@ class _CatalogScreenState extends State<CatalogScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
-              itemCount: _categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemCount: _capsuleCategories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
-                final category = _categories[index];
-                final id = category['id']!;
-                final isSelected = catalog.selectedCategory == id;
+                final category = _capsuleCategories[index];
+                final isSelected = catalog.selectedCategory == category.id;
 
                 return ChoiceChip(
-                  label: Text(category['label']!),
+                  label: Text(category.label),
                   selected: isSelected,
                   onSelected: (_) {
-                    context.read<CatalogProvider>().selectCategory(id);
+                    context.read<CatalogProvider>().selectCategory(category.id);
                   },
                 );
               },
             ),
           ),
           const SizedBox(height: 8),
-          Expanded(
-            child: _buildBody(context, catalog),
-          ),
+          Expanded(child: _buildBody(context, catalog)),
         ],
       ),
     );
@@ -168,10 +172,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   final product = products[index];
                   return ProductCard(
                     product: product,
-                    onTap: () => context.push(
-                      '/product/${product.id}',
-                      extra: product,
-                    ),
+                    onTap: () =>
+                        context.push('/product/${product.id}', extra: product),
                   );
                 },
               );
