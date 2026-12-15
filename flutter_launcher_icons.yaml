@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_logo.png"
+  adaptive_icon_background: "#FAF6F3"
+  adaptive_icon_foreground: "assets/images/app_logo.png"
