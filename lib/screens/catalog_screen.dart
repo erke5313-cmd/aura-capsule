@@ -13,13 +13,11 @@ class _CategoryOption {
   const _CategoryOption(this.id, this.label);
 }
 
-const _capsuleCategories = [
-  _CategoryOption('all', 'All Pieces'),
-  _CategoryOption('womens-bags', 'Bags'),
-  _CategoryOption('womens-jewellery', 'Jewellery'),
-  _CategoryOption('sunglasses', 'Sunglasses'),
-  _CategoryOption('womens-dresses', 'Dresses'),
-  _CategoryOption('womens-shoes', 'Shoes'),
+const _beautyCategories = [
+  _CategoryOption('all', 'All Beauty'),
+  _CategoryOption('makeup', 'Makeup'),
+  _CategoryOption('fragrance', 'Fragrances'),
+  _CategoryOption('skincare', 'Skincare'),
 ];
 
 class CatalogScreen extends StatefulWidget {
@@ -49,14 +47,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'AURA CAPSULE',
+              'AURA BEAUTY',
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.6,
               ),
             ),
             Text(
-              'Curated Wardrobe & Lookbook',
+              'Luxury Cosmetics & Fragrance',
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.colorScheme.secondary,
               ),
@@ -65,7 +63,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Stylist Profile & Settings',
+            tooltip: 'VIP Beauty Profile & Settings',
             onPressed: () => context.push('/profile'),
             icon: const Icon(Icons.person_outline_rounded),
           ),
@@ -84,7 +82,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 context.read<CatalogProvider>().onSearchChanged(value);
               },
               decoration: InputDecoration(
-                hintText: 'Search bags, jewellery, brands...',
+                hintText: 'Search Charlotte Tilbury, Chanel, Dior...',
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -105,10 +103,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
-              itemCount: _capsuleCategories.length,
+              itemCount: _beautyCategories.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
-                final category = _capsuleCategories[index];
+                final category = _beautyCategories[index];
                 final isSelected = catalog.selectedCategory == category.id;
 
                 return ChoiceChip(

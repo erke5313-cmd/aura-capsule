@@ -34,12 +34,11 @@ class ProductCard extends StatelessWidget {
                     child: Container(
                       color: theme.colorScheme.surfaceContainerHighest
                           .withValues(alpha: 0.45),
-                      padding: const EdgeInsets.all(10),
                       child: Image.network(
                         product.thumbnail,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Icon(
-                          Icons.checkroom_outlined,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Icon(
+                          Icons.auto_awesome_outlined,
                           size: 40,
                           color: theme.colorScheme.primary,
                         ),
@@ -55,7 +54,9 @@ class ProductCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+                        color: theme.colorScheme.surface.withValues(
+                          alpha: 0.92,
+                        ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -92,8 +93,8 @@ class ProductCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelSmall?.copyWith(
                       letterSpacing: 0.8,
-                      color: theme.colorScheme.secondary,
-                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -136,8 +137,8 @@ class ProductCard extends StatelessWidget {
                                 : theme.colorScheme.onSurface,
                           ),
                           tooltip: isInCapsule
-                              ? 'Added to Capsule'
-                              : 'Add to Capsule',
+                              ? 'Added to Beauty Bag'
+                              : 'Add to Beauty Bag',
                           onPressed: () {
                             context.read<CapsuleProvider>().addOrUpdatePiece(
                               product,
@@ -147,7 +148,7 @@ class ProductCard extends StatelessWidget {
                               ..showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    '${product.title} added to My Capsule',
+                                    '${product.brand} — ${product.title} added',
                                   ),
                                   duration: const Duration(seconds: 1),
                                   behavior: SnackBarBehavior.floating,

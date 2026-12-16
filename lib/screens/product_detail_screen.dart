@@ -88,7 +88,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Piece Details'),
+        title: const Text('Beauty Details'),
         actions: [
           if (_product != null)
             IconButton(
@@ -125,7 +125,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     }
     if (_error != null || _product == null) {
       return CatalogErrorView(
-        message: _error ?? 'Piece not found.',
+        message: _error ?? 'Product not found.',
         onRetry: _loadProductById,
       );
     }
@@ -141,35 +141,32 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         children: [
           Hero(
             tag: 'product-hero-${product.id}',
-            child: Container(
-              height: 280,
-              width: double.infinity,
-              decoration: BoxDecoration(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Container(
+                height: 300,
+                width: double.infinity,
                 color: theme.colorScheme.surfaceContainerHighest.withValues(
                   alpha: 0.45,
                 ),
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: images.length,
-                onPageChanged: (index) {
-                  setState(() => _currentPage = index);
-                },
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Image.network(
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: images.length,
+                  onPageChanged: (index) {
+                    setState(() => _currentPage = index);
+                  },
+                  itemBuilder: (context, index) {
+                    return Image.network(
                       images[index],
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Icon(
-                        Icons.checkroom_outlined,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Icon(
+                        Icons.auto_awesome_outlined,
                         size: 64,
                         color: theme.colorScheme.primary,
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -255,7 +252,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
           const SizedBox(height: 22),
           Text(
-            'Stylist Capsule Note (Saved Offline)',
+            'Beauty Routine Note (Saved Offline)',
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),
@@ -265,7 +262,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             controller: _noteController,
             maxLines: 2,
             decoration: const InputDecoration(
-              hintText: 'e.g. Pair with beige trench coat & gold hoops...',
+              hintText:
+                  'e.g. Evening glam shade, pair with Pillow Talk liner...',
             ),
           ),
           const SizedBox(height: 18),
@@ -283,7 +281,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     SnackBar(
                       content: Text(
                         isInCapsule
-                            ? 'Updated piece & note in My Capsule'
+                            ? 'Updated item & beauty note in My Capsule'
                             : 'Added to My Capsule',
                       ),
                       behavior: SnackBarBehavior.floating,
@@ -296,9 +294,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     : Icons.shopping_bag_outlined,
               ),
               label: Text(
-                isInCapsule
-                    ? 'Add +1 & Save Styling Note'
-                    : 'Add to My Capsule',
+                isInCapsule ? 'Add +1 & Save Beauty Note' : 'Add to My Capsule',
               ),
             ),
           ),
