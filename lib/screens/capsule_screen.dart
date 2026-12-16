@@ -17,13 +17,16 @@ class CapsuleScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Edit Styling Note'),
+          title: const Text('Edit Beauty Note'),
           content: TextField(
             controller: controller,
             maxLines: 3,
+            minLines: 1,
             autofocus: true,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (value) => Navigator.of(dialogContext).pop(value),
             decoration: const InputDecoration(
-              hintText: 'Write outfit pairing ideas...',
+              hintText: 'Write shade or routine notes...',
             ),
           ),
           actions: [
@@ -44,7 +47,7 @@ class CapsuleScreen extends StatelessWidget {
     if (updatedNote != null && context.mounted) {
       await context.read<CapsuleProvider>().updateNote(
         item.product.id,
-        updatedNote,
+        updatedNote.trim(),
       );
     }
   }
@@ -57,11 +60,11 @@ class CapsuleScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Capsule (${capsule.totalPiecesCount})'),
+        title: Text('My Beauty Bag (${capsule.totalPiecesCount})'),
         actions: [
           if (items.isNotEmpty)
             IconButton(
-              tooltip: 'Clear Capsule',
+              tooltip: 'Clear Beauty Bag',
               onPressed: () {
                 context.read<CapsuleProvider>().clearCapsule();
               },
@@ -83,14 +86,14 @@ class CapsuleScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Your Capsule is Empty',
+                      'Your Beauty Bag is Empty',
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Save bags, jewellery, dresses, and styling notes offline.',
+                      'Save fragrances, makeup, skincare, and routine notes offline.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(
@@ -101,7 +104,7 @@ class CapsuleScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     FilledButton(
                       onPressed: () => context.go('/'),
-                      child: const Text('Explore Catalog'),
+                      child: const Text('Explore Beauty Catalog'),
                     ),
                   ],
                 ),
@@ -113,7 +116,7 @@ class CapsuleScreen extends StatelessWidget {
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       return _CapsuleItemCard(
@@ -141,10 +144,7 @@ class CapsuleScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Capsule Subtotal',
-                              style: theme.textTheme.bodyMedium,
-                            ),
+                            Text('Subtotal', style: theme.textTheme.bodyMedium),
                             Text(
                               '\$${capsule.subtotalPrice.toStringAsFixed(2)}',
                               style: theme.textTheme.bodyLarge?.copyWith(
@@ -160,7 +160,7 @@ class CapsuleScreen extends StatelessWidget {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'VIP Stylist Privilege (15% OFF • ${capsule.vipCode})',
+                                  'VIP Beauty Privilege (15% OFF • ${capsule.vipCode})',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodySmall?.copyWith(
@@ -185,7 +185,7 @@ class CapsuleScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Total Capsule Budget',
+                              'Total Beauty Budget',
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w800,
                               ),
@@ -233,21 +233,20 @@ class _CapsuleItemCard extends StatelessWidget {
                 GestureDetector(
                   onTap: () =>
                       context.push('/product/${product.id}', extra: product),
-                  child: Container(
-                    width: 74,
-                    height: 74,
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: Container(
+                      width: 74,
+                      height: 74,
                       color: theme.colorScheme.surfaceContainerHighest
                           .withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Image.network(
-                      product.thumbnail,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Icon(
-                        Icons.checkroom_outlined,
-                        color: theme.colorScheme.primary,
+                      child: Image.network(
+                        product.thumbnail,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Icon(
+                          Icons.auto_awesome_outlined,
+                          color: theme.colorScheme.primary,
+                        ),
                       ),
                     ),
                   ),
@@ -327,6 +326,7 @@ class _CapsuleItemCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(
                       Icons.edit_note_rounded,
@@ -336,9 +336,9 @@ class _CapsuleItemCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        item.note.isEmpty ? 'Add styling note...' : item.note,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        item.note.isEmpty
+                            ? 'Add beauty routine note...'
+                            : item.note,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontStyle: item.note.isEmpty
                               ? FontStyle.italic

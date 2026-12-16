@@ -137,18 +137,29 @@ class ProductCard extends StatelessWidget {
                                 : theme.colorScheme.onSurface,
                           ),
                           tooltip: isInCapsule
-                              ? 'Added to Beauty Bag'
+                              ? 'Remove from Beauty Bag'
                               : 'Add to Beauty Bag',
                           onPressed: () {
-                            context.read<CapsuleProvider>().addOrUpdatePiece(
-                              product,
-                            );
+                            final capsule = context.read<CapsuleProvider>();
+                            final existing = capsule.findItem(product.id);
+
+                            if (existing != null) {
+                              capsule.updateQuantity(
+                                product.id,
+                                -existing.quantity,
+                              );
+                            } else {
+                              capsule.addOrUpdatePiece(product);
+                            }
+
                             ScaffoldMessenger.of(context)
                               ..hideCurrentSnackBar()
                               ..showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    '${product.brand} — ${product.title} added',
+                                    existing != null
+                                        ? '${product.brand} — ${product.title} removed'
+                                        : '${product.brand} — ${product.title} added',
                                   ),
                                   duration: const Duration(seconds: 1),
                                   behavior: SnackBarBehavior.floating,
