@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="AURA Capsule"
+        android:label="AURA Beauty"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

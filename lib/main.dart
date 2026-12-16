@@ -41,7 +41,7 @@ class AuraCapsuleApp extends StatelessWidget {
     final themeMode = context.watch<ThemeProvider>().themeMode;
 
     return MaterialApp.router(
-      title: 'AURA Capsule',
+      title: 'AURA Beauty',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
