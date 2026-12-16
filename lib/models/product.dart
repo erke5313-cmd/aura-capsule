@@ -171,7 +171,7 @@ const _luxuryBeautyPresets = [
     category: 'makeup',
     description: '24-hour hydrating radiance primer infused with iris extract for a blurred, dewy base.',
     images: [
-      'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -181,7 +181,7 @@ const _luxuryBeautyPresets = [
     category: 'fragrance',
     description: 'Warm romantic vetiver scent accented with African marigold, bergamot, neroli, and cedarwood.',
     images: [
-      'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -191,7 +191,7 @@ const _luxuryBeautyPresets = [
     category: 'skincare',
     description: 'Instant youth-plumping botanical mask rich in trace elements, vitamins, and black rose extract.',
     images: [
-      'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -201,7 +201,7 @@ const _luxuryBeautyPresets = [
     category: 'makeup',
     description: 'Custom complexion booster inspired by red-carpet lighting for a soft-focus, airbrushed glow.',
     images: [
-      'https://images.unsplash.com/photo-1631730486784-5456119f69ae?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -221,7 +221,7 @@ const _luxuryBeautyPresets = [
     category: 'skincare',
     description: 'Deeply nourishing daily moisturizer powered by patented TFC8 cellular renewal technology.',
     images: [
-      'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -231,7 +231,7 @@ const _luxuryBeautyPresets = [
     category: 'makeup',
     description: 'Photoluminescent finishing powder, blush, and bronzer palette that diffuses harsh lighting.',
     images: [
-      'https://images.unsplash.com/photo-1503236823255-94609f598e71?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85',
     ],
   ),
@@ -261,7 +261,7 @@ const _luxuryBeautyPresets = [
     category: 'makeup',
     description: 'Silky, buildable peachy-pink liquid blush infused with sodium hyaluronate for dewy cheeks.',
     images: [
-      'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=900&q=85',
       'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85',
     ],
   ),
